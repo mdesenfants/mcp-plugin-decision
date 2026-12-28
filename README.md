@@ -4,11 +4,15 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mdesenfants/mcp-plugin-decision)
 
-## MCP Tools
+## Why It Exists (LLM Guardrail)
 
-- `decision_matrix` — Weighted Sum, TOPSIS, Pareto frontier, and minimum weight-flip sensitivity
-- `decision_ahp` — Analytic Hierarchy Process eigenvector weights and Consistency Ratio (`CR`)
-- `decision_montecarlo` — Up to 20k trials over `normal`, `uniform`, `triangular`, `lognormal`, `bernoulli`, and `fixed` distributions with driver correlations
+Prose pros/cons lists suffer from recency bias and hand-waved trade-offs. This plugin runs reproducible TOPSIS/Pareto scoring, AHP consistency checks, and seeded Monte Carlo trials.
+
+## MCP Tools & Examples
+
+- `decision_matrix` — `{"criteria":[{"name":"cost","weight":0.4,"direction":"min"},{"name":"speed","weight":0.6,"direction":"max"}],"options":[{"name":"A","scores":{"cost":10,"speed":8}},{"name":"B","scores":{"cost":20,"speed":9}}]}`
+- `decision_ahp` — `{"criteria":["cost","reliability","ux"],"comparisons":[{"a":"reliability","b":"cost","ratio":3}]}`
+- `decision_montecarlo` — `{"expression":"rev - cost","variables":{"rev":{"dist":"normal","mean":100,"stdev":15},"cost":{"dist":"uniform","min":40,"max":70}},"trials":5000,"target":40}`
 
 ## Endpoints
 
